@@ -1,3 +1,4 @@
+```Dockerfile
 FROM debian:13-slim
 
 RUN apt-get update && apt-get install -y binaryen build-essential curl git jq unzip xz-utils zstd
@@ -17,3 +18,4 @@ RUN . ~/.ghc-wasm/env && wasm32-wasi-cabal update && wasm32-wasi-cabal build --a
 RUN wasm-opt -o shellcheck.wasm --flatten --rereloop --converge -O3 dist-newstyle/build/wasm32-wasi/ghc-*/ShellCheck-*/x/shellcheck/build/shellcheck/shellcheck.wasm
 
 CMD ["cp", "shellcheck.wasm", "/out/"]
+```
